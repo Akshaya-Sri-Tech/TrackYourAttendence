@@ -1,16 +1,29 @@
-# React + Vite
+# Track Your Attendence 🎓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Your partner to maintain 75%.
 
-Currently, two official plugins are available:
+A simple and responsive attendance tracking application that helps students monitor their attendance and stay on track with the 75% attendance requirement.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### ✨ Features
+- Secure username and password authentication
+- Personal dashboard for each student
+- Add and manage subjects
+- Record attendance by date, hours, and status
+- Automatic attendance percentage calculation
+- Delete subjects and attendance records
+- Cloud database powered by Supabase
+- Responsive interface for mobile and desktop
 
-## React Compiler
+### 🛠️ Tech Stack
+- React.js
+- Vite
+- Supabase
+- PostgreSQL
+- CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔒 Data Security
+User data is protected using Supabase Row Level Security (RLS), ensuring each student can access only their own records.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Made for educational purpose
