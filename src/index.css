@@ -1,0 +1,64 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+
+  --primary: #51051d;
+  --primary-hover: #690b2b;
+  --primary-light: #f5e9ed;
+
+  --bg-main: #faf9f7;
+  --bg-card: #ffffff;
+
+  --text-primary: #292321;
+  --text-secondary: #817b77;
+
+  --border-color: #e9e6e3;
+
+  --success: #d8f1e5;
+  --success-text: #28694f;
+
+  --danger: #f9e1e1;
+  --danger-text: #b42323;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input {
+  outline: none;
+}

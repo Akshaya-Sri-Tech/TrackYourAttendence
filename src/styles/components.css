@@ -1,0 +1,711 @@
+
+/* =====================================
+   STAT CARDS
+===================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 16px;
+  min-height: 67px;
+}
+
+.stat-card p {
+  font-size: 9px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.stat-card h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* =====================================
+   SUBJECT LIST
+===================================== */
+
+.subject-section {
+  min-width: 0;
+}
+
+.subject-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.subject-heading h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.add-subject-btn {
+  display: none;
+}
+
+.subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.subject-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 11px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.subject-card:hover {
+  border-color: #c7a6b1;
+}
+
+.subject-card.selected {
+  border: 1.5px solid var(--primary);
+}
+
+.subject-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-card h4 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.subject-card p {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.percentage-badge {
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.percentage-badge.good {
+  background: var(--success);
+  color: var(--success-text);
+}
+
+.percentage-badge.low {
+  background: var(--danger);
+  color: var(--danger-text);
+}
+
+.progress-track {
+  height: 4px;
+  border-radius: 10px;
+  background: #ecebea;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.good-fill {
+  background: #39755c;
+}
+
+.low-fill {
+  background: #b72b2b;
+}
+
+.delete-subject-small {
+  margin-top: 8px;
+  padding: 4px 8px;
+  font-size: 9px;
+  color: #a33c3c;
+  background: white;
+  border: 1px solid #ead5d5;
+  border-radius: 5px;
+}
+
+.empty-subjects,
+.empty-calendar {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 20px 0;
+}
+
+/* =====================================
+   CALENDAR PANEL
+===================================== */
+
+.calendar-panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.calendar-subject-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.small-label {
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+.calendar-subject-header h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 4px 0;
+}
+
+.calendar-subject-header p {
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+.calendar-divider {
+  height: 1px;
+  background: #eeecea;
+  margin: 13px 0;
+}
+
+/* MONTH HEADER */
+
+.calendar-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-month-header h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.month-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.month-controls button {
+  width: 25px;
+  height: 25px;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+/* CALENDAR GRID */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 9px;
+  color: #746d68;
+  padding: 5px 0 8px;
+}
+
+.calendar-day {
+  height: 38px;
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: 7px;
+  font-size: 10px;
+  color: var(--text-primary);
+  transition: 0.15s;
+}
+
+.calendar-day:hover {
+  border-color: var(--primary);
+}
+
+.calendar-day.present {
+  background: #d8f1e5;
+  border-color: #d8f1e5;
+  color: #28694f;
+}
+
+.calendar-day.absent {
+  background: #f8dddd;
+  border-color: #f8dddd;
+  color: #a52c2c;
+}
+
+.calendar-day.active-day {
+  border: 1.5px solid var(--primary);
+}
+
+.calendar-day.today {
+  font-weight: 700;
+}
+
+/* LEGEND */
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.calendar-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.present-dot {
+  background: #d8f1e5;
+}
+
+.absent-dot {
+  background: #f8dddd;
+}
+
+.selected-date-label {
+  margin-left: auto;
+  background: #f6f4f1;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #5e5752;
+}
+
+/* ATTENDANCE ACTIONS */
+
+.attendance-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-attendance-btn,
+.delete-attendance-btn {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.add-attendance-btn {
+  background: #39755c;
+  color: white;
+  border: 1px solid #39755c;
+}
+
+.delete-attendance-btn {
+  background: white;
+  color: #a33c3c;
+  border: 1px solid var(--border-color);
+}
+
+.delete-attendance-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   ATTENDANCE MODAL
+===================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(35, 24, 27, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.attendance-modal {
+  background: white;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.attendance-modal h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.modal-date {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 6px 0 20px;
+}
+
+.attendance-modal > label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 13px 0 7px;
+}
+
+.attendance-modal select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: white;
+  font-size: 11px;
+}
+
+.status-options {
+  display: flex;
+  gap: 10px;
+}
+
+.status-option {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 7px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.status-option input {
+  accent-color: var(--primary);
+}
+
+.status-option.present-selected {
+  background: #e8f5ee;
+  border-color: #8dbca4;
+  color: #28694f;
+}
+
+.status-option.absent-selected {
+  background: #fbeaea;
+  border-color: #dda3a3;
+  color: #a52c2c;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.modal-actions button {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.modal-cancel {
+  background: white;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.modal-save {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: white;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 11px 9px;
+  }
+
+  .stat-card p {
+    font-size: 8px;
+  }
+
+  .stat-card h2 {
+    font-size: 16px;
+  }
+
+  .subject-heading {
+    margin-top: 5px;
+  }
+
+  .add-subject-btn {
+    display: block;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+  }
+
+  .calendar-day {
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-panel {
+    padding: 12px;
+  }
+
+  .calendar-day {
+    height: 36px;
+    font-size: 9px;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-legend {
+    gap: 7px;
+  }
+
+  .selected-date-label {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .attendance-actions {
+    align-items: stretch;
+  }
+
+  .add-attendance-btn,
+  .delete-attendance-btn {
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .stat-card h2 {
+    font-size: 14px;
+  }
+
+  .calendar-day {
+    height: 32px;
+  }
+
+  .calendar-panel {
+    padding: 9px;
+  }
+}
+
+
+/* =====================================
+   FONT SIZE IMPROVEMENTS
+===================================== */
+
+.stat-card p {
+  font-size: 12px;
+}
+
+.stat-card h2 {
+  font-size: 24px;
+}
+
+.subject-heading h3 {
+  font-size: 17px;
+}
+
+.add-subject-btn {
+  font-size: 12px;
+}
+
+.subject-card h4 {
+  font-size: 14px;
+}
+
+.subject-card p {
+  font-size: 12px;
+}
+
+.percentage-badge {
+  font-size: 11px;
+  padding: 6px 10px;
+}
+
+.calendar-subject-header h2 {
+  font-size: 20px;
+}
+
+.calendar-subject-header p {
+  font-size: 12px;
+}
+
+.small-label {
+  font-size: 11px;
+}
+
+.calendar-month-header h3 {
+  font-size: 18px;
+}
+
+.calendar-weekday {
+  font-size: 12px;
+}
+
+.calendar-day {
+  font-size: 13px;
+}
+
+.calendar-legend {
+  font-size: 11px;
+}
+
+.attendance-actions button {
+  font-size: 11px;
+}
+
+.attendance-modal h3 {
+  font-size: 22px;
+}
+
+.attendance-modal > label {
+  font-size: 13px;
+}
+
+.attendance-modal select {
+  font-size: 13px;
+}
+
+.status-option {
+  font-size: 13px;
+}
+
+.modal-actions button {
+  font-size: 12px;
+}
+
+.selected-attendance-info h4 {
+  font-size: 15px;
+}
+
+.date-hours strong {
+  font-size: 19px;
+}
+
+.date-hours span,
+.selected-date-status {
+  font-size: 11px;
+}
+
+.existing-attendance {
+  padding: 10px;
+  background: #f5f2ef;
+  border-radius: 7px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* Mixed attendance */
+
+.calendar-day.mixed {
+  background: #f8edcf;
+  border-color: #ead69b;
+  color: #85651b;
+}
+
+.mixed-dot {
+  background: #e6c46c;
+}
+
+
+.selected-attendance-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.selected-attendance-info h4 {
+  margin-top: 5px;
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.date-hours {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  color: var(--success-text);
+}
+
+.date-hours span {
+  color: var(--text-secondary);
+}
+
+.selected-date-status {
+  color: var(--text-secondary);
+  margin-top: 7px;
+}
